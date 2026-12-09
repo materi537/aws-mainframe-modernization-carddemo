@@ -156,6 +156,8 @@
 
           10 WS-REMAINDER                          PIC S9(4) COMP-3
                                                    VALUE 0.
+          10 WS-AVAILABLE-CREDIT                   PIC S9(10)V99
+                                                   VALUE 0.
           10 WS-CURR-DATE                          PIC X(21)
                                                    VALUE SPACES.
 
@@ -2733,6 +2735,7 @@
                                                    ACRDLIMO OF CACTUPAO
       *Account Limits
                                                    ACURBALO OF CACTUPAO
+                                                   AAVCRDO OF CACTUPAO
                                                    ACSHLIMO OF CACTUPAO
                                                    ACRCYCRO OF CACTUPAO
                                                    ACRCYDBO OF CACTUPAO
@@ -2799,6 +2802,11 @@
 
               MOVE ACUP-OLD-CREDIT-LIMIT-N     TO WS-EDIT-CURRENCY-9-2-F
               MOVE WS-EDIT-CURRENCY-9-2-F      TO ACRDLIMO OF CACTUPAO
+
+              COMPUTE WS-AVAILABLE-CREDIT =
+                 ACUP-OLD-CREDIT-LIMIT-N - ACUP-OLD-CURR-BAL-N
+              MOVE WS-AVAILABLE-CREDIT         TO WS-EDIT-CURRENCY-9-2-F
+              MOVE WS-EDIT-CURRENCY-9-2-F      TO AAVCRDO OF CACTUPAO
 
               MOVE ACUP-OLD-CASH-CREDIT-LIMIT-N
                                                TO WS-EDIT-CURRENCY-9-2-F
@@ -2892,6 +2900,16 @@
               MOVE WS-EDIT-CURRENCY-9-2-F      TO ACURBALO OF CACTUPAO
            ELSE
               MOVE ACUP-NEW-CURR-BAL-X         TO ACURBALO OF CACTUPAO
+           END-IF
+
+           IF FLG-CRED-LIMIT-ISVALID
+           AND FLG-CURR-BAL-ISVALID
+              COMPUTE WS-AVAILABLE-CREDIT =
+                 ACUP-NEW-CREDIT-LIMIT-N - ACUP-NEW-CURR-BAL-N
+              MOVE WS-AVAILABLE-CREDIT         TO WS-EDIT-CURRENCY-9-2-F
+              MOVE WS-EDIT-CURRENCY-9-2-F      TO AAVCRDO OF CACTUPAO
+           ELSE
+              MOVE LOW-VALUES                  TO AAVCRDO OF CACTUPAO
            END-IF
 
            IF FLG-CURR-CYC-CREDIT-ISVALID
