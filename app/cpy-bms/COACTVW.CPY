@@ -100,6 +100,12 @@
              03 ACURBALA    PICTURE X.
            02  FILLER   PICTURE X(4).
            02  ACURBALI  PIC X(15).
+           02  AAVLCRDL    COMP  PIC  S9(4).
+           02  AAVLCRDF    PICTURE X.
+           02  FILLER REDEFINES AAVLCRDF.
+             03 AAVLCRDA    PICTURE X.
+           02  FILLER   PICTURE X(4).
+           02  AAVLCRDI  PIC X(15).
            02  ACRCYCRL    COMP  PIC  S9(4).
            02  ACRCYCRF    PICTURE X.
            02  FILLER REDEFINES ACRCYCRF.
@@ -324,6 +330,12 @@
            02  ACURBALH    PICTURE X.
            02  ACURBALV    PICTURE X.
            02  ACURBALO PIC +ZZZ,ZZZ,ZZZ.99.
+           02  FILLER PICTURE X(3).
+           02  AAVLCRDC    PICTURE X.
+           02  AAVLCRDP    PICTURE X.
+           02  AAVLCRDH    PICTURE X.
+           02  AAVLCRDV    PICTURE X.
+           02  AAVLCRDO PIC +ZZZ,ZZZ,ZZZ.99.
            02  FILLER PICTURE X(3).
            02  ACRCYCRC    PICTURE X.
            02  ACRCYCRP    PICTURE X.
