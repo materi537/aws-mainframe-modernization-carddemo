@@ -369,6 +369,7 @@
                WS-EDIT-DATE-X                      PIC 9(10).
            10  WS-EDIT-CURRENCY-9-2                PIC X(15).
            10  WS-EDIT-CURRENCY-9-2-F              PIC +ZZZ,ZZZ,ZZZ.99.
+           10  WS-AVAILABLE-CREDIT                  PIC S9(11)V99.
 
       ******************************************************************
       *      File and data Handling
@@ -2733,6 +2734,7 @@
                                                    ACRDLIMO OF CACTUPAO
       *Account Limits
                                                    ACURBALO OF CACTUPAO
+                                                   AAVLCRDO OF CACTUPAO
                                                    ACSHLIMO OF CACTUPAO
                                                    ACRCYCRO OF CACTUPAO
                                                    ACRCYDBO OF CACTUPAO
@@ -2799,6 +2801,12 @@
 
               MOVE ACUP-OLD-CREDIT-LIMIT-N     TO WS-EDIT-CURRENCY-9-2-F
               MOVE WS-EDIT-CURRENCY-9-2-F      TO ACRDLIMO OF CACTUPAO
+
+              COMPUTE WS-AVAILABLE-CREDIT =
+                 ACUP-OLD-CREDIT-LIMIT-N - ACUP-OLD-CURR-BAL-N
+              MOVE WS-AVAILABLE-CREDIT
+                                               TO WS-EDIT-CURRENCY-9-2-F
+              MOVE WS-EDIT-CURRENCY-9-2-F       TO AAVLCRDO OF CACTUPAO
 
               MOVE ACUP-OLD-CASH-CREDIT-LIMIT-N
                                                TO WS-EDIT-CURRENCY-9-2-F
@@ -2892,6 +2900,17 @@
               MOVE WS-EDIT-CURRENCY-9-2-F      TO ACURBALO OF CACTUPAO
            ELSE
               MOVE ACUP-NEW-CURR-BAL-X         TO ACURBALO OF CACTUPAO
+           END-IF
+
+           IF FLG-CRED-LIMIT-ISVALID
+           AND FLG-CURR-BAL-ISVALID
+              COMPUTE WS-AVAILABLE-CREDIT =
+                 ACUP-NEW-CREDIT-LIMIT-N - ACUP-NEW-CURR-BAL-N
+              MOVE WS-AVAILABLE-CREDIT
+                                               TO WS-EDIT-CURRENCY-9-2-F
+              MOVE WS-EDIT-CURRENCY-9-2-F       TO AAVLCRDO OF CACTUPAO
+           ELSE
+              MOVE LOW-VALUES                   TO AAVLCRDO OF CACTUPAO
            END-IF
 
            IF FLG-CURR-CYC-CREDIT-ISVALID
@@ -3445,6 +3464,7 @@
                                          ACRDLIMA OF CACTUPAI
                                          ACSHLIMA OF CACTUPAI
                                          ACURBALA OF CACTUPAI
+                                         AAVLCRDA OF CACTUPAI
                                          ACRCYCRA OF CACTUPAI
                                          ACRCYDBA OF CACTUPAI
       *Account dates
