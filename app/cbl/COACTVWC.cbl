@@ -66,6 +66,7 @@
       ******************************************************************        
       * Output edits                                                            
       ******************************************************************        
+         05  WS-AVAILABLE-CREDIT                    PIC S9(11)V99.
       *  05  EDIT-FIELD-9-2                PIC +ZZZ,ZZZ,ZZZ.99.                 
       ******************************************************************        
       *      File and data Handling                                             
@@ -475,6 +476,13 @@
                  MOVE ACCT-CURR-BAL       TO ACURBALO OF CACTVWAO               
                                                                                 
                  MOVE ACCT-CREDIT-LIMIT   TO ACRDLIMO OF CACTVWAO               
+
+                 IF FOUND-ACCT-IN-MASTER
+                    COMPUTE WS-AVAILABLE-CREDIT =
+                       ACCT-CREDIT-LIMIT - ACCT-CURR-BAL
+                    MOVE WS-AVAILABLE-CREDIT
+                                          TO AAVLCRDO OF CACTVWAO
+                 END-IF
                                                                                 
                  MOVE ACCT-CASH-CREDIT-LIMIT
                                           TO ACSHLIMO OF CACTVWAO               
