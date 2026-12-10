@@ -67,6 +67,8 @@
       * Output edits                                                            
       ******************************************************************        
       *  05  EDIT-FIELD-9-2                PIC +ZZZ,ZZZ,ZZZ.99.                 
+         05  WS-AVAILABLE-CREDIT                   PIC S9(11)V99
+                                                   VALUE ZERO.
       ******************************************************************        
       *      File and data Handling                                             
       ******************************************************************        
@@ -475,7 +477,11 @@
                  MOVE ACCT-CURR-BAL       TO ACURBALO OF CACTVWAO               
                                                                                 
                  MOVE ACCT-CREDIT-LIMIT   TO ACRDLIMO OF CACTVWAO               
-                                                                                
+
+                 COMPUTE WS-AVAILABLE-CREDIT =
+                    ACCT-CREDIT-LIMIT - ACCT-CURR-BAL
+                 MOVE WS-AVAILABLE-CREDIT TO AAVCRDO OF CACTVWAO
+
                  MOVE ACCT-CASH-CREDIT-LIMIT
                                           TO ACSHLIMO OF CACTVWAO               
                                                                                 
